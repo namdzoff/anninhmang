@@ -1,0 +1,527 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bảng điều khiển · SecureGate</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="assets/icons/shield-logo.svg">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/store.js"></script>
+  <script>
+    // Chưa đăng nhập -> về trang đăng nhập (chạy trước khi vẽ trang)
+    if (!Store.currentUser()) {
+      location.replace('login.html?next=' + encodeURIComponent('dashboard.html' + location.hash));
+    }
+  </script>
+</head>
+<body>
+  <div class="admin">
+    <aside class="sidebar" aria-label="Điều hướng quản trị">
+      <a class="brand" href="index.html">
+        <img src="assets/icons/sidebar-shield.svg" width="28" height="28" alt="">
+        SecureGate
+      </a>
+
+      <p class="sidebar__label">KHÔNG GIAN QUẢN TRỊ</p>
+      <nav class="sidebar__nav">
+        <a class="sidebar__link" href="#tong-quan" data-nav="tong-quan">
+          <span class="mask-icon" style="-webkit-mask-image:url(assets/icons/nav-grid.svg);mask-image:url(assets/icons/nav-grid.svg)"></span>
+          Tổng quan
+        </a>
+        <a class="sidebar__link" href="#quan-ly-ip" data-nav="quan-ly-ip">
+          <span class="mask-icon" style="-webkit-mask-image:url(assets/icons/nav-ip-active.svg);mask-image:url(assets/icons/nav-ip-active.svg)"></span>
+          Quản lý IP
+        </a>
+        <a class="sidebar__link" href="#nhat-ky" data-nav="nhat-ky">
+          <span class="mask-icon" style="-webkit-mask-image:url(assets/icons/nav-log.svg);mask-image:url(assets/icons/nav-log.svg)"></span>
+          Nhật ký đăng nhập
+        </a>
+        <a class="sidebar__link" href="#tai-khoan" data-nav="tai-khoan">
+          <span class="mask-icon" style="-webkit-mask-image:url(assets/icons/users.svg);mask-image:url(assets/icons/users.svg)"></span>
+          Tài khoản
+        </a>
+        <a class="sidebar__link" href="#cai-dat" data-nav="cai-dat">
+          <span class="mask-icon" style="-webkit-mask-image:url(assets/icons/nav-settings.svg);mask-image:url(assets/icons/nav-settings.svg)"></span>
+          Cài đặt
+        </a>
+      </nav>
+
+      <a class="sidebar__status" id="sidebar-status" href="#cai-dat">
+        <div class="sidebar__status-title">
+          <span class="mask-icon" style="-webkit-mask-image:url(assets/icons/shield-green.svg);mask-image:url(assets/icons/shield-green.svg)"></span>
+          <span id="sidebar-status-title">Hệ thống an toàn</span>
+        </div>
+        <p id="sidebar-status-text">3 lớp bảo vệ đang bật</p>
+      </a>
+
+      <button class="sidebar__logout" type="button" id="logout-btn">
+        <img src="assets/icons/logout.svg" width="20" height="20" alt="">
+        Đăng xuất
+      </button>
+    </aside>
+
+    <div class="admin-main">
+      <header class="admin-topbar">
+        <p class="breadcrumb">Bảo mật / <span id="breadcrumb-current">Tổng quan</span></p>
+        <div class="admin-topbar__right">
+          <span class="live-badge">Đang giám sát</span>
+          <a class="user-chip" href="#cai-dat" title="Tài khoản của bạn">
+            <span class="avatar" id="me-avatar"></span>
+            <div>
+              <strong id="me-name"></strong>
+              <span id="me-role"></span>
+            </div>
+          </a>
+        </div>
+      </header>
+
+      <main class="admin-content">
+        <!-- ===================== TỔNG QUAN ===================== -->
+        <section class="view" data-view="tong-quan" hidden>
+          <h1 class="page-title">Tổng quan</h1>
+          <p class="page-sub" id="ov-greeting">Tình hình bảo mật trong 24 giờ qua.</p>
+
+          <div class="stats" id="ov-stats"></div>
+
+          <div class="insights">
+            <article class="panel chart-card chart-card--auto">
+              <div class="panel__head">
+                <h2 class="panel__title">Hoạt động đăng nhập 24 giờ qua</h2>
+                <div class="legend" aria-hidden="true">
+                  <span><i class="legend__swatch" style="background:var(--series-1)"></i>Thành công</span>
+                  <span><i class="legend__swatch" style="background:var(--series-2)"></i>Thất bại</span>
+                </div>
+              </div>
+              <div class="chart-box" id="ov-chart"></div>
+            </article>
+
+            <article class="panel panel--pad">
+              <div class="panel__head">
+                <h2 class="panel__title">Lớp bảo vệ</h2>
+                <a class="link-action text-primary" href="#cai-dat">Điều chỉnh</a>
+              </div>
+              <ul class="layer-list" id="ov-layers"></ul>
+            </article>
+          </div>
+
+          <div class="grid-halves">
+            <article class="panel panel--pad">
+              <div class="panel__head">
+                <h2 class="panel__title">IP đáng ngờ</h2>
+                <a class="link-action text-primary" href="#quan-ly-ip">Quản lý IP</a>
+              </div>
+              <ul class="mini-list" id="ov-ips"></ul>
+            </article>
+
+            <article class="panel panel--pad">
+              <div class="panel__head">
+                <h2 class="panel__title">Hoạt động gần đây</h2>
+                <a class="link-action text-primary" href="#nhat-ky">Xem tất cả</a>
+              </div>
+              <ul class="mini-list" id="ov-activity"></ul>
+            </article>
+          </div>
+        </section>
+
+        <!-- ===================== QUẢN LÝ IP ===================== -->
+        <section class="view" data-view="quan-ly-ip" hidden>
+          <h1 class="page-title">Quản lý địa chỉ IP</h1>
+          <p class="page-sub">Theo dõi truy cập, phát hiện bất thường và ngăn chặn tấn công.</p>
+
+          <div class="stats" id="ip-stats"></div>
+
+          <div class="insights">
+            <article class="panel chart-card chart-card--auto">
+              <div class="panel__head">
+                <h2 class="panel__title">Đăng nhập thất bại theo thời gian</h2>
+                <span class="tag tag--success">24 giờ qua</span>
+              </div>
+              <div class="chart-box" id="ip-chart"></div>
+            </article>
+
+            <article class="panel log-card">
+              <h2 class="panel__title">Nhật ký thời gian thực</h2>
+              <ul class="log-list" id="ip-live-log"></ul>
+            </article>
+          </div>
+
+          <section class="panel ip-panel" aria-labelledby="ip-list-title">
+            <div class="ip-panel__head">
+              <h2 id="ip-list-title">Danh sách địa chỉ IP</h2>
+              <span class="ip-panel__count" id="ip-count"></span>
+            </div>
+
+            <div class="toolbar">
+              <label class="search">
+                <span class="sr-only">Tìm IP</span>
+                <img src="assets/icons/search.svg" width="20" height="20" alt="">
+                <input class="input" id="ip-search" type="search" placeholder="Tìm IP...">
+              </label>
+              <label class="select-wrap">
+                <span class="sr-only">Lọc trạng thái</span>
+                <select class="input" id="ip-filter">
+                  <option value="all">Tất cả trạng thái</option>
+                  <option value="locked">Tạm khóa</option>
+                  <option value="blocked">Đã chặn</option>
+                  <option value="normal">Bình thường</option>
+                </select>
+                <img src="assets/icons/chevron-down-small.svg" width="16" height="16" alt="">
+              </label>
+              <button class="btn btn--primary" type="button" id="open-block-dialog">
+                <img src="assets/icons/plus.svg" width="20" height="20" alt="">
+                Thêm IP chặn
+              </button>
+            </div>
+
+            <table class="data-table ip-table">
+              <colgroup>
+                <col class="c-ip"><col class="c-fail"><col class="c-last"><col class="c-status"><col>
+              </colgroup>
+              <thead>
+                <tr>
+                  <th scope="col">Địa chỉ IP</th>
+                  <th scope="col">Số lần<br>thất bại</th>
+                  <th scope="col">Lần truy cập<br>cuối</th>
+                  <th scope="col">Trạng thái</th>
+                  <th scope="col">Hành động</th>
+                </tr>
+              </thead>
+              <tbody id="ip-tbody"></tbody>
+            </table>
+
+            <div class="pagination" data-pager="ip"></div>
+          </section>
+        </section>
+
+        <!-- ===================== NHẬT KÝ ===================== -->
+        <section class="view" data-view="nhat-ky" hidden>
+          <div class="view-head">
+            <div>
+              <h1 class="page-title">Nhật ký đăng nhập</h1>
+              <p class="page-sub">Mọi sự kiện truy cập được ghi lại và cập nhật theo thời gian thực.</p>
+            </div>
+            <div class="view-head__actions">
+              <button class="btn btn--ghost btn--sm" type="button" id="log-export">
+                <img src="assets/icons/download.svg" width="16" height="16" alt="">
+                Xuất CSV
+              </button>
+              <button class="btn btn--danger-ghost btn--sm" type="button" id="log-clear">Xóa nhật ký</button>
+            </div>
+          </div>
+
+          <div class="summary-chips" id="log-summary"></div>
+
+          <section class="panel ip-panel">
+            <div class="toolbar">
+              <label class="search">
+                <span class="sr-only">Tìm theo IP hoặc tài khoản</span>
+                <img src="assets/icons/search.svg" width="20" height="20" alt="">
+                <input class="input" id="log-search" type="search" placeholder="Tìm IP hoặc tài khoản...">
+              </label>
+              <label class="select-wrap select-wrap--wide">
+                <span class="sr-only">Loại sự kiện</span>
+                <select class="input" id="log-type">
+                  <option value="all">Tất cả sự kiện</option>
+                  <option value="login_success">Đăng nhập thành công</option>
+                  <option value="login_failed">Đăng nhập thất bại</option>
+                  <option value="lock">Khóa / mở khóa</option>
+                  <option value="ip">Chặn / bỏ chặn IP</option>
+                  <option value="register">Đăng ký &amp; CAPTCHA</option>
+                  <option value="admin">Thao tác quản trị</option>
+                </select>
+                <img src="assets/icons/chevron-down-small.svg" width="16" height="16" alt="">
+              </label>
+              <label class="select-wrap">
+                <span class="sr-only">Khoảng thời gian</span>
+                <select class="input" id="log-range">
+                  <option value="1">1 giờ qua</option>
+                  <option value="24" selected>24 giờ qua</option>
+                  <option value="168">7 ngày qua</option>
+                  <option value="0">Toàn bộ</option>
+                </select>
+                <img src="assets/icons/chevron-down-small.svg" width="16" height="16" alt="">
+              </label>
+            </div>
+
+            <table class="data-table log-table">
+              <colgroup>
+                <col style="width:190px"><col style="width:170px"><col style="width:170px"><col style="width:300px"><col>
+              </colgroup>
+              <thead>
+                <tr>
+                  <th scope="col">Thời gian</th>
+                  <th scope="col">Địa chỉ IP</th>
+                  <th scope="col">Tài khoản</th>
+                  <th scope="col">Sự kiện</th>
+                  <th scope="col">Chi tiết</th>
+                </tr>
+              </thead>
+              <tbody id="log-tbody"></tbody>
+            </table>
+
+            <div class="pagination" data-pager="log"></div>
+          </section>
+        </section>
+
+        <!-- ===================== TÀI KHOẢN ===================== -->
+        <section class="view" data-view="tai-khoan" hidden>
+          <h1 class="page-title">Tài khoản người dùng</h1>
+          <p class="page-sub">Mở khóa, vô hiệu hóa hoặc phân quyền cho các tài khoản trong hệ thống.</p>
+
+          <div class="stats" id="user-stats"></div>
+
+          <section class="panel ip-panel">
+            <div class="toolbar">
+              <label class="search">
+                <span class="sr-only">Tìm tài khoản</span>
+                <img src="assets/icons/search.svg" width="20" height="20" alt="">
+                <input class="input" id="user-search" type="search" placeholder="Tìm tên, email...">
+              </label>
+              <label class="select-wrap">
+                <span class="sr-only">Lọc trạng thái</span>
+                <select class="input" id="user-filter">
+                  <option value="all">Tất cả tài khoản</option>
+                  <option value="active">Hoạt động</option>
+                  <option value="locked">Tạm khóa</option>
+                  <option value="disabled">Vô hiệu hóa</option>
+                  <option value="admin">Quản trị viên</option>
+                </select>
+                <img src="assets/icons/chevron-down-small.svg" width="16" height="16" alt="">
+              </label>
+            </div>
+
+            <table class="data-table user-table">
+              <colgroup>
+                <col style="width:300px"><col style="width:150px"><col style="width:170px"><col style="width:150px"><col style="width:190px"><col>
+              </colgroup>
+              <thead>
+                <tr>
+                  <th scope="col">Người dùng</th>
+                  <th scope="col">Tên đăng nhập</th>
+                  <th scope="col">Vai trò</th>
+                  <th scope="col">Đăng nhập gần nhất</th>
+                  <th scope="col">Trạng thái</th>
+                  <th scope="col">Hành động</th>
+                </tr>
+              </thead>
+              <tbody id="user-tbody"></tbody>
+            </table>
+            <div class="pagination" data-pager="user"></div>
+          </section>
+        </section>
+
+        <!-- ===================== CÀI ĐẶT ===================== -->
+        <section class="view" data-view="cai-dat" hidden>
+          <h1 class="page-title">Cài đặt</h1>
+          <p class="page-sub">Điều chỉnh chính sách bảo mật và thông tin tài khoản của bạn.</p>
+
+          <div class="settings-grid">
+            <form class="panel panel--pad" id="settings-form" novalidate>
+              <h2 class="panel__title">Chính sách bảo mật</h2>
+
+              <div class="setting-row">
+                <div>
+                  <label class="setting-row__title" for="set-max">Số lần đăng nhập sai tối đa</label>
+                  <p class="setting-row__desc">Vượt quá số lần này, tài khoản và IP sẽ bị tạm khóa.</p>
+                </div>
+                <input class="input input--num" id="set-max" type="number" min="1" max="10" required>
+              </div>
+
+              <div class="setting-row">
+                <div>
+                  <label class="setting-row__title" for="set-lock">Thời gian khóa tạm (phút)</label>
+                  <p class="setting-row__desc">Sau khoảng thời gian này tài khoản tự mở khóa.</p>
+                </div>
+                <input class="input input--num" id="set-lock" type="number" min="1" max="1440" required>
+              </div>
+
+              <div class="setting-row">
+                <div>
+                  <label class="setting-row__title" for="set-autoblock">Tự động chặn IP</label>
+                  <p class="setting-row__desc">Chặn IP khi số lần thất bại vượt ngưỡng bên dưới.</p>
+                </div>
+                <label class="switch"><input type="checkbox" id="set-autoblock"><span class="sr-only">Bật tự động chặn IP</span></label>
+              </div>
+
+              <div class="setting-row setting-row--sub" data-depends="set-autoblock">
+                <div>
+                  <label class="setting-row__title" for="set-threshold">Ngưỡng thất bại để chặn</label>
+                  <p class="setting-row__desc">Tính trên một địa chỉ IP.</p>
+                </div>
+                <input class="input input--num" id="set-threshold" type="number" min="3" max="100" required>
+              </div>
+
+              <div class="setting-row setting-row--sub" data-depends="set-autoblock">
+                <div>
+                  <label class="setting-row__title" for="set-blockmin">Thời gian tự chặn</label>
+                  <p class="setting-row__desc">Áp dụng cho IP bị chặn tự động.</p>
+                </div>
+                <div class="input-wrap input--num-wrap">
+                  <select class="input" id="set-blockmin">
+                    <option value="15">15 phút</option>
+                    <option value="30">30 phút</option>
+                    <option value="60">1 giờ</option>
+                    <option value="1440">24 giờ</option>
+                  </select>
+                  <span class="input-wrap__icon"><img src="assets/icons/chevron-down.svg" width="20" height="20" alt=""></span>
+                </div>
+              </div>
+
+              <div class="setting-row">
+                <div>
+                  <label class="setting-row__title" for="set-captcha">CAPTCHA khi đăng ký</label>
+                  <p class="setting-row__desc">Yêu cầu nhập mã xác minh để chống bot.</p>
+                </div>
+                <label class="switch"><input type="checkbox" id="set-captcha"><span class="sr-only">Bật CAPTCHA</span></label>
+              </div>
+
+              <div class="setting-row">
+                <div>
+                  <label class="setting-row__title" for="set-strength">Độ mạnh mật khẩu tối thiểu</label>
+                  <p class="setting-row__desc">Áp dụng khi đăng ký và đổi mật khẩu.</p>
+                </div>
+                <div class="input-wrap input--num-wrap">
+                  <select class="input" id="set-strength">
+                    <option value="1">Yếu</option>
+                    <option value="2">Trung bình</option>
+                    <option value="3">Mạnh</option>
+                  </select>
+                  <span class="input-wrap__icon"><img src="assets/icons/chevron-down.svg" width="20" height="20" alt=""></span>
+                </div>
+              </div>
+
+              <p class="field__error" id="settings-error" hidden></p>
+
+              <div class="form-actions">
+                <button class="btn btn--cancel btn--sm" type="button" id="settings-default">Khôi phục mặc định</button>
+                <button class="btn btn--primary btn--sm" type="submit">Lưu thay đổi</button>
+              </div>
+            </form>
+
+            <div class="settings-side">
+              <section class="panel panel--pad">
+                <h2 class="panel__title">Tài khoản của bạn</h2>
+                <dl class="profile" id="profile"></dl>
+              </section>
+
+              <form class="panel panel--pad" id="password-form" novalidate>
+                <h2 class="panel__title">Đổi mật khẩu</h2>
+                <div class="field">
+                  <label class="field__label" for="pw-old">Mật khẩu hiện tại</label>
+                  <input class="input" id="pw-old" type="password" autocomplete="current-password" required>
+                </div>
+                <div class="field">
+                  <label class="field__label" for="pw-new">Mật khẩu mới</label>
+                  <input class="input" id="pw-new" type="password" autocomplete="new-password" required>
+                  <div class="strength" id="pw-strength" data-level="0">
+                    <span class="strength__item">Yếu</span>
+                    <span class="strength__item">Trung bình</span>
+                    <span class="strength__item">Mạnh</span>
+                  </div>
+                </div>
+                <div class="field">
+                  <label class="field__label" for="pw-confirm">Nhập lại mật khẩu mới</label>
+                  <input class="input" id="pw-confirm" type="password" autocomplete="new-password" required>
+                </div>
+                <p class="field__error" id="pw-error" hidden></p>
+                <div class="form-actions">
+                  <button class="btn btn--primary btn--sm" type="submit">Cập nhật mật khẩu</button>
+                </div>
+              </form>
+
+              <section class="panel panel--pad">
+                <h2 class="panel__title">Dữ liệu trình diễn</h2>
+                <p class="setting-row__desc demo-note">Xóa mọi thay đổi và nạp lại tài khoản, IP, nhật ký mẫu ban đầu.</p>
+                <div class="form-actions">
+                  <button class="btn btn--danger-ghost btn--sm" type="button" id="reset-demo">Đặt lại dữ liệu mẫu</button>
+                </div>
+              </section>
+            </div>
+          </div>
+        </section>
+
+        <p class="admin-footnote">An ninh mạng - Nhóm 17 · Cập nhật lúc <span id="updated-at"></span> · Tự động đồng bộ</p>
+      </main>
+    </div>
+  </div>
+
+  <!-- Hộp thoại: Thêm IP chặn -->
+  <div class="modal" id="block-dialog" hidden>
+    <div class="modal__dialog" role="dialog" aria-modal="true" aria-labelledby="block-title" aria-describedby="block-desc">
+      <div class="modal__head">
+        <div class="modal__icon">
+          <img src="assets/icons/lock-red.svg" width="20" height="20" alt="">
+        </div>
+        <h2 id="block-title">Thêm IP chặn</h2>
+      </div>
+      <button class="modal__close" type="button" data-close-dialog aria-label="Đóng hộp thoại">
+        <img src="assets/icons/close.svg" width="18" height="18" alt="">
+      </button>
+      <p class="modal__sub" id="block-desc">Ngăn truy cập từ một địa chỉ IP cụ thể.</p>
+
+      <form class="modal__form" id="block-form" novalidate>
+        <div class="field">
+          <label class="field__label" for="block-ip">Địa chỉ IP</label>
+          <input class="input" id="block-ip" name="ip" type="text" inputmode="decimal"
+                 placeholder="Ví dụ: 192.168.1.42" autocomplete="off" required>
+          <p class="field__error" id="block-ip-error" hidden></p>
+        </div>
+
+        <div class="field">
+          <label class="field__label" for="block-reason">Lý do</label>
+          <textarea class="input" id="block-reason" name="reason" rows="2"
+                    placeholder="Phát hiện đăng nhập sai liên tục từ cùng một IP."></textarea>
+        </div>
+
+        <div class="field">
+          <label class="field__label" for="block-duration">Thời gian chặn</label>
+          <div class="input-wrap">
+            <select class="input" id="block-duration" name="duration">
+              <option value="5">5 phút</option>
+              <option value="15">15 phút</option>
+              <option value="30" selected>30 phút</option>
+              <option value="60">1 giờ</option>
+              <option value="1440">24 giờ</option>
+              <option value="0">Vĩnh viễn</option>
+            </select>
+            <span class="input-wrap__icon">
+              <img src="assets/icons/chevron-down.svg" width="20" height="20" alt="">
+            </span>
+          </div>
+        </div>
+
+        <p class="modal__note">Địa chỉ IP này sẽ không thể truy cập hệ thống<br>trong thời gian bị chặn.</p>
+
+        <div class="modal__actions">
+          <button class="btn btn--cancel" type="button" data-close-dialog>Hủy</button>
+          <button class="btn btn--danger" type="submit">Chặn IP</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Hộp thoại xác nhận dùng chung -->
+  <div class="modal" id="confirm-dialog" hidden>
+    <div class="modal__dialog modal__dialog--sm" role="alertdialog" aria-modal="true" aria-labelledby="confirm-title" aria-describedby="confirm-text">
+      <div class="modal__head">
+        <div class="modal__icon">
+          <img src="assets/icons/lock-red.svg" width="20" height="20" alt="">
+        </div>
+        <h2 id="confirm-title">Xác nhận</h2>
+      </div>
+      <p class="modal__sub" id="confirm-text"></p>
+      <div class="modal__actions modal__actions--spaced">
+        <button class="btn btn--cancel" type="button" data-close-dialog>Hủy</button>
+        <button class="btn btn--danger" type="button" id="confirm-ok">Đồng ý</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/common.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

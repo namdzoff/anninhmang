@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Giới thiệu · SecureGate</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="assets/icons/shield-logo.svg">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="brand" href="index.html">
+        <img src="assets/icons/shield-logo.svg" width="32" height="32" alt="">
+        SecureGate
+      </a>
+      <nav class="main-nav" aria-label="Điều hướng chính">
+        <a href="index.html">Trang chủ</a>
+        <a href="gioi-thieu.html" class="is-active" aria-current="page">Giới thiệu</a>
+        <a href="tinh-nang.html">Tính năng</a>
+      </nav>
+      <div class="header-actions" data-auth-actions>
+        <a class="btn btn--ghost" href="login.html">Đăng nhập</a>
+        <a class="btn btn--primary" href="register.html">Đăng ký</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="page">
+    <section class="page-intro">
+      <span class="tag tag--primary">GIỚI THIỆU</span>
+      <h1 class="page-intro__title">Về SecureGate</h1>
+      <p class="page-intro__lead">
+        SecureGate là lớp bảo vệ cho trang đăng nhập và đăng ký của Web Server.
+        Hệ thống phát hiện hành vi bất thường, chặn kẻ tấn công trước khi chúng chạm tới dữ liệu
+        và ghi lại mọi lần truy cập để quản trị viên theo dõi.
+      </p>
+    </section>
+
+    <section class="page-section">
+      <h2 class="section-title">Vì sao cần SecureGate?</h2>
+      <p class="section-sub">Trang đăng nhập là cửa ngõ bị tấn công nhiều nhất của một website.</p>
+
+      <div class="grid-3">
+        <article class="info-card">
+          <div class="icon-tile icon-tile--danger">
+            <img src="assets/icons/lock-red.svg" width="20" height="20" alt="">
+          </div>
+          <h3>Tấn công dò mật khẩu</h3>
+          <p>Công cụ tự động thử hàng nghìn mật khẩu mỗi phút cho tới khi đoán trúng. Không có giới hạn số lần thử, mật khẩu yếu sẽ bị phá rất nhanh.</p>
+        </article>
+        <article class="info-card">
+          <div class="icon-tile icon-tile--danger">
+            <span class="mask-icon" style="-webkit-mask-image:url(assets/icons/feature-bot.svg);mask-image:url(assets/icons/feature-bot.svg)"></span>
+          </div>
+          <h3>Bot đăng ký hàng loạt</h3>
+          <p>Bot tạo hàng trăm tài khoản rác để gửi spam, lạm dụng tài nguyên hoặc làm bàn đạp cho các cuộc tấn công khác.</p>
+        </article>
+        <article class="info-card">
+          <div class="icon-tile icon-tile--danger">
+            <span class="mask-icon" style="-webkit-mask-image:url(assets/icons/feature-ip.svg);mask-image:url(assets/icons/feature-ip.svg)"></span>
+          </div>
+          <h3>Truy cập bất thường từ IP lạ</h3>
+          <p>Một địa chỉ IP liên tục gửi yêu cầu thất bại là dấu hiệu rõ ràng của tấn công, nhưng khó phát hiện nếu không có nhật ký.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="page-section">
+      <h2 class="section-title">Cách SecureGate hoạt động</h2>
+      <p class="section-sub">Mỗi yêu cầu truy cập đi qua bốn bước kiểm tra.</p>
+
+      <ol class="flow">
+        <li class="flow__step">
+          <span class="flow__num">01</span>
+          <h3>Tiếp nhận yêu cầu</h3>
+          <p>Người dùng gửi thông tin đăng nhập hoặc đăng ký từ trình duyệt.</p>
+        </li>
+        <li class="flow__step">
+          <span class="flow__num">02</span>
+          <h3>Kiểm tra địa chỉ IP</h3>
+          <p>IP nằm trong danh sách chặn hoặc đang tạm khóa sẽ bị từ chối ngay.</p>
+        </li>
+        <li class="flow__step">
+          <span class="flow__num">03</span>
+          <h3>Xác minh người dùng</h3>
+          <p>Kiểm tra mật khẩu, đếm số lần sai, yêu cầu CAPTCHA khi đăng ký.</p>
+        </li>
+        <li class="flow__step">
+          <span class="flow__num">04</span>
+          <h3>Ghi nhật ký &amp; phản ứng</h3>
+          <p>Lưu sự kiện, khóa tài khoản hoặc tự động chặn IP khi vượt ngưỡng.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="page-section split">
+      <div>
+        <h2 class="section-title">Mục tiêu của dự án</h2>
+        <p class="section-sub split__text">
+          SecureGate được xây dựng trong học phần An ninh mạng nhằm minh họa các kỹ thuật
+          phòng thủ thực tế ở tầng ứng dụng web, có thể trình diễn trực tiếp trên trình duyệt.
+        </p>
+      </div>
+      <ul class="checklist">
+        <li>Hạn chế tấn công dò mật khẩu bằng cơ chế khóa tạm thời</li>
+        <li>Ngăn bot tạo tài khoản tự động bằng CAPTCHA</li>
+        <li>Cho phép quản trị viên chặn hoặc bỏ chặn IP tức thì</li>
+        <li>Ghi nhật ký đầy đủ để truy vết khi có sự cố</li>
+        <li>Chính sách bảo mật có thể tùy chỉnh trong bảng điều khiển</li>
+      </ul>
+    </section>
+
+    <section class="cta">
+      <div>
+        <h2>Trải nghiệm SecureGate</h2>
+        <p>Tạo tài khoản và thử đăng nhập sai để xem hệ thống phản ứng.</p>
+      </div>
+      <div class="cta__actions">
+        <a class="btn btn--ghost" href="tinh-nang.html">Xem tính năng</a>
+        <a class="btn btn--primary" href="register.html">Đăng ký</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <div class="site-footer__info">
+        <a class="brand brand--sm" href="index.html">
+          <img src="assets/icons/shield-cyan.svg" width="24" height="24" alt="">
+          SecureGate
+        </a>
+        <p>An ninh mạng - Nhóm 17</p>
+      </div>
+      <p class="site-footer__note">Môi trường học tập và trình diễn an toàn.</p>
+    </div>
+  </footer>
+
+  <script src="js/store.js"></script>
+  <script src="js/common.js"></script>
+</body>
+</html>

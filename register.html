@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Đăng ký · SecureGate</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="assets/icons/shield-logo.svg">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="auth-page">
+  <header class="auth-header">
+    <div class="auth-header__inner">
+      <a class="brand" href="index.html">
+        <img src="assets/icons/shield-logo.svg" width="32" height="32" alt="">
+        SecureGate
+      </a>
+      <a class="back-link" href="index.html">
+        <img src="assets/icons/arrow-left.svg" width="16" height="16" alt="">
+        Về trang chủ
+      </a>
+    </div>
+  </header>
+
+  <div class="toast" id="toast" role="status" hidden>
+    <img src="assets/icons/check-green.svg" width="24" height="24" alt="">
+    <span id="toast-text">Đăng ký thành công</span>
+    <button type="button" id="toast-close" aria-label="Đóng thông báo">
+      <img src="assets/icons/close-green.svg" width="18" height="18" alt="">
+    </button>
+  </div>
+
+  <main class="auth-main auth-main--register">
+    <section class="auth-card auth-card--register" aria-labelledby="register-title">
+      <h1 class="auth-card__title" id="register-title">Tạo tài khoản</h1>
+      <p class="auth-card__sub">Bắt đầu trải nghiệm lớp bảo vệ SecureGate.</p>
+
+      <form class="auth-form auth-form--register" id="register-form" novalidate>
+        <div class="field">
+          <label class="field__label" for="fullname">Họ và tên</label>
+          <input class="input" id="fullname" name="fullname" type="text" autocomplete="name"
+                 placeholder="Nhập họ và tên" required>
+        </div>
+
+        <div class="field">
+          <label class="field__label" for="email">Email</label>
+          <input class="input" id="email" name="email" type="email" autocomplete="email"
+                 placeholder="Nhập địa chỉ email" required>
+        </div>
+
+        <div class="field">
+          <label class="field__label" for="reg-username">Tên đăng nhập</label>
+          <input class="input" id="reg-username" name="username" type="text" autocomplete="username"
+                 placeholder="Chọn tên đăng nhập" required>
+        </div>
+
+        <div class="field">
+          <label class="field__label" for="reg-password">Mật khẩu</label>
+          <div class="input-wrap">
+            <input class="input input--with-icon" id="reg-password" name="password" type="password"
+                   autocomplete="new-password" placeholder="Tạo mật khẩu mạnh" required>
+            <button class="input-wrap__icon" type="button" data-toggle-password="reg-password"
+                    aria-label="Hiện mật khẩu" aria-pressed="false">
+              <img src="assets/icons/eye.svg" width="20" height="20" alt="">
+            </button>
+          </div>
+          <div class="strength" id="strength" data-level="0" aria-live="polite">
+            <span class="strength__item">Yếu</span>
+            <span class="strength__item">Trung bình</span>
+            <span class="strength__item">Mạnh</span>
+          </div>
+        </div>
+
+        <div class="field field--after-strength">
+          <label class="field__label" for="reg-confirm">Xác nhận mật khẩu</label>
+          <div class="input-wrap">
+            <input class="input input--with-icon" id="reg-confirm" name="confirm" type="password"
+                   autocomplete="new-password" placeholder="Nhập lại mật khẩu" required>
+            <button class="input-wrap__icon" type="button" data-toggle-password="reg-confirm"
+                    aria-label="Hiện mật khẩu" aria-pressed="false">
+              <img src="assets/icons/eye.svg" width="20" height="20" alt="">
+            </button>
+          </div>
+        </div>
+
+        <div class="field field--captcha" id="captcha-block">
+          <span class="field__label">Xác minh bạn không phải là robot</span>
+          <div class="captcha">
+            <div class="captcha__image" id="captcha-image" role="img" aria-label="Mã CAPTCHA">
+              <div id="captcha-chars"></div>
+              <span class="captcha__noise" style="top:12px;height:18px"><span style="inset:-2.6% 0 -2.73% 0"><img src="assets/icons/captcha-noise-1.svg" alt=""></span></span>
+              <span class="captcha__noise" style="top:22px;height:12px"><span style="inset:-4.09% 0 -4.1% 0"><img src="assets/icons/captcha-noise-2.svg" alt=""></span></span>
+              <span class="captcha__noise" style="top:24.65px;height:13.346px"><span style="inset:-3.74% 0 -3.7% 0"><img src="assets/icons/captcha-noise-3.svg" alt=""></span></span>
+              <span class="captcha__noise" style="top:25.82px;height:16.179px"><span style="inset:-3.09% 0 -3.06% 0"><img src="assets/icons/captcha-noise-4.svg" alt=""></span></span>
+            </div>
+            <button class="captcha__refresh" type="button" id="captcha-refresh" aria-label="Làm mới mã xác minh">
+              <img src="assets/icons/refresh.svg" width="24" height="24" alt="">
+            </button>
+          </div>
+        </div>
+
+        <div class="field field--code" id="captcha-code-block">
+          <label class="field__label" for="captcha-input">Nhập mã xác minh</label>
+          <input class="input" id="captcha-input" name="captcha" type="text" autocomplete="off"
+                 spellcheck="false" maxlength="5" placeholder="Nhập ký tự trong hình" required>
+          <p class="field__hint" id="captcha-hint">Phân biệt chữ hoa và chữ thường.</p>
+        </div>
+
+        <p class="field__error" id="form-error" role="alert" hidden></p>
+
+        <button class="btn btn--primary btn--block" type="submit">Đăng ký</button>
+      </form>
+
+      <a class="auth-switch" href="login.html">Đã có tài khoản? Đăng nhập</a>
+    </section>
+  </main>
+
+  <footer class="auth-footer">An ninh mạng - Nhóm 17</footer>
+
+  <script src="js/store.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/register.js"></script>
+</body>
+</html>

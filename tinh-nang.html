@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tính năng · SecureGate</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="assets/icons/shield-logo.svg">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="brand" href="index.html">
+        <img src="assets/icons/shield-logo.svg" width="32" height="32" alt="">
+        SecureGate
+      </a>
+      <nav class="main-nav" aria-label="Điều hướng chính">
+        <a href="index.html">Trang chủ</a>
+        <a href="gioi-thieu.html">Giới thiệu</a>
+        <a href="tinh-nang.html" class="is-active" aria-current="page">Tính năng</a>
+      </nav>
+      <div class="header-actions" data-auth-actions>
+        <a class="btn btn--ghost" href="login.html">Đăng nhập</a>
+        <a class="btn btn--primary" href="register.html">Đăng ký</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="page">
+    <section class="page-intro">
+      <span class="tag tag--primary">TÍNH NĂNG</span>
+      <h1 class="page-intro__title">Các chức năng của SecureGate</h1>
+      <p class="page-intro__lead">
+        Sáu chức năng phối hợp với nhau để bảo vệ trang đăng nhập, ngăn bot và giúp quản trị viên
+        nắm rõ mọi hoạt động trên hệ thống.
+      </p>
+    </section>
+
+    <section class="feature-list">
+      <article class="feature-detail" id="khoa-tai-khoan">
+        <div class="feature-detail__head">
+          <div class="icon-tile"><img src="assets/icons/feature-lock.svg" width="24" height="24" alt=""></div>
+          <h2>Khóa tài khoản khi đăng nhập sai</h2>
+        </div>
+        <p>Chặn tấn công dò mật khẩu bằng cách giới hạn số lần thử cho mỗi tài khoản và địa chỉ IP.</p>
+        <ul class="bullets">
+          <li>Khóa tạm thời sau 3 lần sai liên tiếp</li>
+          <li>Tự mở khóa sau 5 phút, có đồng hồ đếm ngược</li>
+          <li>Quản trị viên có thể mở khóa sớm</li>
+        </ul>
+        <div class="demo-box">
+          <div class="attempts">
+            <span class="attempts__dots"><span class="attempts__dot is-used"></span><span class="attempts__dot is-used"></span><span class="attempts__dot is-used"></span></span>
+            Đã dùng 3 / 3 lần thử
+          </div>
+          <p class="lockout__text">Thử lại sau <span class="lockout__time">04:59</span></p>
+        </div>
+      </article>
+
+      <article class="feature-detail" id="captcha">
+        <div class="feature-detail__head">
+          <div class="icon-tile"><img src="assets/icons/feature-bot.svg" width="24" height="24" alt=""></div>
+          <h2>Xác minh CAPTCHA chống bot</h2>
+        </div>
+        <p>Yêu cầu nhập mã hình ảnh khi đăng ký để phân biệt người thật với chương trình tự động.</p>
+        <ul class="bullets">
+          <li>Mã 5 ký tự, chữ xoay nghiêng và có đường nhiễu</li>
+          <li>Phân biệt chữ hoa và chữ thường</li>
+          <li>Làm mới mã bất cứ lúc nào</li>
+        </ul>
+        <div class="demo-box">
+          <div class="captcha__image captcha__image--sm" aria-hidden="true">
+            <span class="captcha__char" style="left:20px;transform:rotate(9deg);color:var(--primary)">K</span>
+            <span class="captcha__char" style="left:72px;top:2px;transform:rotate(-11deg)">7</span>
+            <span class="captcha__char" style="left:120px;transform:rotate(7deg);color:var(--primary)">M</span>
+            <span class="captcha__char" style="left:170px;top:3px;transform:rotate(-8deg)">4</span>
+            <span class="captcha__char" style="left:218px;transform:rotate(10deg);color:var(--primary)">Q</span>
+            <span class="captcha__noise" style="top:12px;height:18px"><span style="inset:-2.6% 0 -2.73% 0"><img src="assets/icons/captcha-noise-1.svg" alt=""></span></span>
+            <span class="captcha__noise" style="top:24.65px;height:13.346px"><span style="inset:-3.74% 0 -3.7% 0"><img src="assets/icons/captcha-noise-3.svg" alt=""></span></span>
+          </div>
+        </div>
+      </article>
+
+      <article class="feature-detail" id="chan-ip">
+        <div class="feature-detail__head">
+          <div class="icon-tile"><img src="assets/icons/feature-ip.svg" width="24" height="24" alt=""></div>
+          <h2>Quản lý &amp; chặn địa chỉ IP</h2>
+        </div>
+        <p>Theo dõi số lần thất bại theo từng IP và ngăn truy cập từ các địa chỉ đáng ngờ.</p>
+        <ul class="bullets">
+          <li>Chặn thủ công kèm lý do và thời hạn</li>
+          <li>Tự động chặn khi vượt ngưỡng thất bại</li>
+          <li>Bỏ chặn chỉ với một thao tác</li>
+        </ul>
+        <div class="demo-box demo-box--rows">
+          <div class="demo-row"><span>192.168.1.42</span><span class="tag tag--danger">Đã chặn</span></div>
+          <div class="demo-row"><span>192.168.1.25</span><span class="tag tag--warning">Tạm khóa · 04:59</span></div>
+          <div class="demo-row"><span>192.168.1.10</span><span class="tag tag--success">Bình thường</span></div>
+        </div>
+      </article>
+
+      <article class="feature-detail" id="nhat-ky">
+        <div class="feature-detail__head">
+          <div class="icon-tile"><span class="mask-icon" style="-webkit-mask-image:url(assets/icons/nav-log.svg);mask-image:url(assets/icons/nav-log.svg)"></span></div>
+          <h2>Nhật ký đăng nhập thời gian thực</h2>
+        </div>
+        <p>Mọi sự kiện đăng nhập, đăng ký, chặn IP đều được ghi lại kèm thời gian và địa chỉ IP.</p>
+        <ul class="bullets">
+          <li>Cập nhật tức thì trên bảng điều khiển</li>
+          <li>Tìm kiếm, lọc theo loại sự kiện</li>
+          <li>Xuất dữ liệu ra file CSV</li>
+        </ul>
+        <div class="demo-box">
+          <ul class="log-list log-list--compact">
+            <li class="log-item"><span class="dot dot--warning"></span><time>14:32:01</time><span class="text-warning">192.168.1.25 – Đăng nhập thất bại (lần 3)</span></li>
+            <li class="log-item"><span class="dot dot--danger"></span><time>14:31:48</time><span class="text-danger">192.168.1.42 – Đã chặn truy cập từ IP</span></li>
+            <li class="log-item"><span class="dot dot--success"></span><time>14:31:22</time><span class="text-success">192.168.1.10 – Đăng nhập thành công</span></li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="feature-detail" id="mat-khau">
+        <div class="feature-detail__head">
+          <div class="icon-tile"><span class="mask-icon" style="-webkit-mask-image:url(assets/icons/eye.svg);mask-image:url(assets/icons/eye.svg)"></span></div>
+          <h2>Kiểm tra độ mạnh mật khẩu</h2>
+        </div>
+        <p>Đánh giá mật khẩu ngay khi gõ và từ chối mật khẩu không đạt chính sách tối thiểu.</p>
+        <ul class="bullets">
+          <li>Xét độ dài, chữ hoa, chữ thường, số và ký tự đặc biệt</li>
+          <li>Ba mức: Yếu · Trung bình · Mạnh</li>
+          <li>Mật khẩu được băm trước khi lưu</li>
+        </ul>
+        <div class="demo-box">
+          <div class="strength" data-level="2">
+            <span class="strength__item">Yếu</span>
+            <span class="strength__item">Trung bình</span>
+            <span class="strength__item">Mạnh</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="feature-detail" id="bang-dieu-khien">
+        <div class="feature-detail__head">
+          <div class="icon-tile"><span class="mask-icon" style="-webkit-mask-image:url(assets/icons/nav-grid.svg);mask-image:url(assets/icons/nav-grid.svg)"></span></div>
+          <h2>Bảng điều khiển quản trị</h2>
+        </div>
+        <p>Một nơi duy nhất để giám sát và điều chỉnh toàn bộ cơ chế bảo vệ.</p>
+        <ul class="bullets">
+          <li>Thống kê và biểu đồ hoạt động 24 giờ</li>
+          <li>Quản lý tài khoản: mở khóa, vô hiệu hóa, phân quyền</li>
+          <li>Tùy chỉnh số lần thử, thời gian khóa, ngưỡng chặn IP</li>
+        </ul>
+        <div class="demo-box demo-box--stats">
+          <div><strong>1.284</strong><span>Lượt đăng nhập</span></div>
+          <div><strong class="text-danger">38</strong><span>Thất bại</span></div>
+          <div><strong class="text-warning">02</strong><span>IP bị chặn</span></div>
+        </div>
+      </article>
+    </section>
+
+    <section class="cta">
+      <div>
+        <h2>Sẵn sàng thử nghiệm?</h2>
+        <p>Đăng ký tài khoản để trải nghiệm đầy đủ các chức năng trên.</p>
+      </div>
+      <div class="cta__actions">
+        <a class="btn btn--ghost" href="login.html">Đăng nhập</a>
+        <a class="btn btn--primary" href="register.html">Đăng ký</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <div class="site-footer__info">
+        <a class="brand brand--sm" href="index.html">
+          <img src="assets/icons/shield-cyan.svg" width="24" height="24" alt="">
+          SecureGate
+        </a>
+        <p>An ninh mạng - Nhóm 17</p>
+      </div>
+      <p class="site-footer__note">Môi trường học tập và trình diễn an toàn.</p>
+    </div>
+  </footer>
+
+  <script src="js/store.js"></script>
+  <script src="js/common.js"></script>
+</body>
+</html>

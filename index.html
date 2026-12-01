@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SecureGate · Hệ thống bảo vệ Web Server</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="assets/icons/shield-logo.svg">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="brand" href="index.html">
+        <img src="assets/icons/shield-logo.svg" width="32" height="32" alt="">
+        SecureGate
+      </a>
+
+      <nav class="main-nav" aria-label="Điều hướng chính">
+        <a href="index.html" class="is-active" aria-current="page">Trang chủ</a>
+        <a href="gioi-thieu.html">Giới thiệu</a>
+        <a href="tinh-nang.html">Tính năng</a>
+      </nav>
+
+      <div class="header-actions" data-auth-actions>
+        <a class="btn btn--ghost" href="login.html">Đăng nhập</a>
+        <a class="btn btn--primary" href="register.html">Đăng ký</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="home-main">
+    <section class="hero">
+      <div class="hero__content">
+        <span class="tag tag--primary hero__tag">ĐỒ ÁN AN NINH MẠNG</span>
+        <h1 class="hero__title">Hệ thống bảo vệ<br>Web Server</h1>
+        <p class="hero__desc">
+          Bảo vệ máy chủ trước tấn công dò mật khẩu và bot.<br>
+          Phát hiện, ngăn chặn và giám sát mọi lần truy cập.
+        </p>
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="register.html">
+            Bắt đầu
+            <img src="assets/icons/arrow-right-dark.svg" width="16" height="16" alt="">
+          </a>
+        </div>
+      </div>
+
+      <aside class="shield-card" aria-label="Bảng trạng thái bảo vệ">
+        <div class="shield-card__head">
+          <img src="assets/icons/shield-cyan.svg" width="24" height="24" alt="">
+          <h2>Lá chắn đang hoạt động</h2>
+          <span class="tag tag--success">Trực tuyến</span>
+        </div>
+        <ul class="shield-card__list">
+          <li class="shield-card__row">
+            <span class="dot dot--warning"></span>
+            <span class="shield-card__ip">192.168.1.25</span>
+            <span class="shield-card__status text-warning">Tạm khóa · <span data-countdown="299">04:59</span></span>
+          </li>
+          <li class="shield-card__row">
+            <span class="dot dot--danger"></span>
+            <span class="shield-card__ip">192.168.1.42</span>
+            <span class="shield-card__status text-danger">Đã chặn</span>
+          </li>
+          <li class="shield-card__row">
+            <span class="dot dot--success"></span>
+            <span class="shield-card__ip">192.168.1.10</span>
+            <span class="shield-card__status text-success">Cho phép</span>
+          </li>
+        </ul>
+        <div class="shield-card__foot">
+          <span>03 lớp bảo vệ</span>
+          <span>Giám sát liên tục</span>
+        </div>
+      </aside>
+    </section>
+
+    <section class="features">
+      <h2 class="features__title">Bảo vệ chủ động. Kiểm soát toàn diện.</h2>
+      <p class="features__sub">Ba lớp phòng vệ cho một hệ thống an toàn hơn.</p>
+
+      <div class="features__grid">
+        <a class="feature-card" href="tinh-nang.html#khoa-tai-khoan">
+          <div class="icon-tile">
+            <img src="assets/icons/feature-lock.svg" width="24" height="24" alt="">
+          </div>
+          <h3>Khóa tài khoản khi<br>đăng nhập sai</h3>
+          <p>Tự động khóa sau 3 lần thử sai.<br>Khôi phục truy cập sau 5 phút.</p>
+        </a>
+
+        <a class="feature-card" href="tinh-nang.html#captcha">
+          <div class="icon-tile">
+            <img src="assets/icons/feature-bot.svg" width="24" height="24" alt="">
+          </div>
+          <h3>Xác minh CAPTCHA<br>chống bot</h3>
+          <p>Phân biệt người dùng và bot<br>ngay từ bước đăng ký.</p>
+        </a>
+
+        <a class="feature-card" href="tinh-nang.html#chan-ip">
+          <div class="icon-tile">
+            <img src="assets/icons/feature-ip.svg" width="24" height="24" alt="">
+          </div>
+          <h3>Quản lý &amp; chặn<br>địa chỉ IP</h3>
+          <p>Theo dõi truy cập bất thường.<br>Chặn IP chỉ với một thao tác.</p>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <div class="site-footer__info">
+        <a class="brand brand--sm" href="index.html">
+          <img src="assets/icons/shield-cyan.svg" width="24" height="24" alt="">
+          SecureGate
+        </a>
+        <p>An ninh mạng - Nhóm 17</p>
+      </div>
+      <p class="site-footer__note">Môi trường học tập và trình diễn an toàn.</p>
+    </div>
+  </footer>
+
+  <script src="js/store.js"></script>
+  <script src="js/common.js"></script>
+  <script>
+    // Đồng hồ đếm ngược minh họa cho IP đang tạm khóa
+    document.querySelectorAll('[data-countdown]').forEach(function (el) {
+      var left = Number(el.dataset.countdown);
+      setInterval(function () {
+        left = left > 0 ? left - 1 : 299;
+        el.textContent = formatTime(left);
+      }, 1000);
+    });
+  </script>
+</body>
+</html>

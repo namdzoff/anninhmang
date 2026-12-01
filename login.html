@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Đăng nhập · SecureGate</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="assets/icons/shield-logo.svg">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="auth-page">
+  <header class="auth-header">
+    <div class="auth-header__inner">
+      <a class="brand" href="index.html">
+        <img src="assets/icons/shield-logo.svg" width="32" height="32" alt="">
+        SecureGate
+      </a>
+      <a class="back-link" href="index.html">
+        <img src="assets/icons/arrow-left.svg" width="16" height="16" alt="">
+        Về trang chủ
+      </a>
+    </div>
+  </header>
+
+  <main class="auth-main">
+    <section class="auth-card" aria-labelledby="login-title">
+      <div class="auth-card__icon" id="card-icon">
+        <img id="card-icon-img" src="assets/icons/shield-cyan.svg" width="24" height="24" alt="">
+      </div>
+      <h1 class="auth-card__title" id="login-title">Đăng nhập</h1>
+      <p class="auth-card__sub">Chào mừng trở lại. Truy cập an toàn cùng SecureGate.</p>
+
+      <form class="auth-form" id="login-form" novalidate>
+        <div class="field">
+          <label class="field__label" for="username">Tên đăng nhập / Email</label>
+          <input class="input" id="username" name="username" type="text" autocomplete="username"
+                 placeholder="Nhập tên đăng nhập hoặc email" required>
+        </div>
+
+        <div class="field">
+          <label class="field__label" for="password">Mật khẩu</label>
+          <div class="input-wrap">
+            <input class="input input--with-icon" id="password" name="password" type="password"
+                   autocomplete="current-password" placeholder="Nhập mật khẩu" required>
+            <button class="input-wrap__icon" type="button" data-toggle-password="password"
+                    aria-label="Hiện mật khẩu" aria-pressed="false">
+              <img src="assets/icons/eye.svg" width="20" height="20" alt="">
+            </button>
+          </div>
+        </div>
+
+        <label class="checkbox">
+          <input type="checkbox" name="remember" id="remember">
+          Ghi nhớ đăng nhập
+        </label>
+
+        <!-- Trạng thái: Sai mật khẩu -->
+        <div class="alert alert--danger" id="error-state" role="alert" hidden>
+          <span id="error-message"></span>
+        </div>
+
+        <!-- Trạng thái: Tạm khóa / IP bị chặn -->
+        <div class="alert alert--warning" id="locked-state" role="alert" hidden>
+          <img src="assets/icons/lock-amber.svg" width="20" height="20" alt="">
+          <span id="locked-message">Tài khoản tạm thời bị khóa do đăng nhập sai quá 3 lần</span>
+        </div>
+
+        <div class="attempts" id="attempts" hidden>
+          <span class="attempts__dots" id="attempts-dots" aria-hidden="true"></span>
+          <span id="attempts-text"></span>
+        </div>
+
+        <div class="lockout" id="lockout" hidden>
+          <p class="lockout__text">Thử lại sau <span class="lockout__time" id="lockout-time">05:00</span></p>
+          <div class="lockout__track"><div class="lockout__bar" id="lockout-bar"></div></div>
+        </div>
+
+        <button class="btn btn--primary btn--block" type="submit" id="login-submit">Đăng nhập</button>
+      </form>
+
+      <a class="auth-switch" id="register-link" href="register.html">Chưa có tài khoản? Đăng ký</a>
+    </section>
+
+    <p class="auth-note">
+      <img src="assets/icons/lock-muted.svg" width="16" height="16" alt="">
+      <span id="policy-note">Tự động khóa 5 phút sau 3 lần đăng nhập sai.</span>
+    </p>
+  </main>
+
+  <footer class="auth-footer">An ninh mạng - Nhóm 17</footer>
+
+  <script src="js/store.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/login.js"></script>
+</body>
+</html>
