@@ -103,6 +103,11 @@ function showResult(res) {
     startLock(res.until || null, settings.autoBlockMinutes * 60,
       res.until ? 'Địa chỉ IP của bạn đang bị chặn do có dấu hiệu tấn công'
                 : 'Địa chỉ IP của bạn đã bị chặn vĩnh viễn. Vui lòng liên hệ quản trị viên.');
+  } else if (res.reason === 'rate_limited' || res.reason === 'error') {
+    errorMessage.textContent = res.reason === 'rate_limited'
+      ? 'Bạn thao tác quá nhanh, vui lòng thử lại sau ít giây.'
+      : 'Không kết nối được máy chủ, vui lòng thử lại.';
+    errorState.hidden = false;
   } else if (res.reason === 'disabled') {
     errorMessage.textContent = 'Tài khoản này đã bị vô hiệu hóa. Vui lòng liên hệ quản trị viên.';
     errorState.hidden = false;

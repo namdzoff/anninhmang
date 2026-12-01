@@ -2,3 +2,17 @@
 Thumbs.db
 .vscode/
 *.log
+
+# build
+bin/
+obj/
+publish/
+
+# du lieu va bi mat (khong commit)
+App_Data/
+*.db
+*.db-shm
+*.db-wal
+appsettings.Production.json
+appsettings.Local.json
+.env

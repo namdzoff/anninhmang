@@ -207,7 +207,8 @@
       .sort(function (a, b) { return b.fails - a.fails; }).slice(0, 5);
     $('ov-ips').innerHTML = suspicious.length ? suspicious.map(function (r) {
       return '<li class="mini-row">' +
-        '<div><strong>' + escapeHtml(r.ip) + isMe(r.ip) + '</strong><span>' + r.fails + ' lần thất bại · ' + timeAgo(r.last) + '</span></div>' +
+        '<div><strong>' + escapeHtml(r.ip) + isMe(r.ip) + '</strong><span>' + r.fails + ' lần thất bại · ' + timeAgo(r.last) + '</span>' +
+        (r.note ? '<span title="Nhận định tự động bởi AI">AI: ' + escapeHtml(r.note) + '</span>' : '') + '</div>' +
         statusTag(r) + '</li>';
     }).join('') : '<li class="empty-line">Chưa phát hiện IP đáng ngờ.</li>';
 
@@ -339,9 +340,9 @@
   var LOG_PAGE = 12;
   var LOG_GROUPS = {
     lock: ['account_locked', 'account_unlocked', 'ip_unlocked'],
-    ip: ['ip_blocked', 'ip_auto_blocked', 'ip_unblocked', 'blocked_attempt', 'ip_removed'],
+    ip: ['ip_blocked', 'ip_auto_blocked', 'ip_unblocked', 'blocked_attempt', 'ip_removed', 'honeypot_triggered'],
     register: ['register', 'captcha_failed'],
-    admin: ['account_disabled', 'account_enabled', 'account_deleted', 'password_changed', 'settings_changed', 'logout']
+    admin: ['account_disabled', 'account_enabled', 'account_deleted', 'password_changed', 'settings_changed', 'logout', 'file_restored']
   };
 
   function filteredLogs() {
@@ -647,14 +648,14 @@
   });
 
   $('reset-demo').addEventListener('click', async function () {
-    var yes = await confirmDialog('Đặt lại dữ liệu mẫu', 'Mọi tài khoản, IP, nhật ký và cài đặt bạn đã thay đổi sẽ trở về trạng thái ban đầu.', 'Đặt lại');
+    var yes = await confirmDialog('Đặt lại dữ liệu demo', 'Xóa toàn bộ nhật ký, danh sách IP, bộ đếm khóa và đưa cài đặt về mặc định. Tài khoản được giữ nguyên.', 'Đặt lại');
     if (!yes) return;
     Store.resetDemo();
     if (!Store.currentUser()) {
       location.href = 'login.html';
       return;
     }
-    showToast('Đã nạp lại dữ liệu mẫu');
+    showToast('Đã đặt lại dữ liệu demo');
     renderAll();
   });
 
@@ -819,7 +820,8 @@
   // Mỗi giây: đếm ngược, và vẽ lại khi có khóa / chặn hết hạn
   setInterval(function () {
     if (Store.sweep()) {
-      renderAll();
+      // Dang sua form cai dat thi khong ghi de gia tri nguoi dung dang go
+      if (current === 'cai-dat') renderChrome(); else renderAll();
       return;
     }
     document.querySelectorAll('[data-until]').forEach(function (el) {

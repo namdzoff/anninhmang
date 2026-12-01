@@ -1,27 +1,15 @@
 // =========================================================
-// Đăng ký — tạo tài khoản qua Store.createUser() (js/store.js).
-// Lưu ý cho backend: CAPTCHA thật phải được sinh và kiểm tra
-// trên server (ở đây mã nằm trong JS nên bot đọc được). Khi có
-// backend, thay generateCaptcha() bằng ảnh lấy từ server và gửi
-// mã người dùng nhập lên API đăng ký để server kiểm tra.
+// Dang ky - tao tai khoan qua Store.createUser() (js/store.js).
+// CAPTCHA do server sinh (GET /api/captcha) va tu kiem tra khi
+// POST /api/register; client chi hien anh va gui captchaId + ma nhap.
 // =========================================================
 
 var settings = Store.getSettings();
-var CAPTCHA_CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghjkmnpqrstuvwxyz23456789';
-var CAPTCHA_LENGTH = 5;
-// Vị trí & góc nghiêng các ký tự theo thiết kế Figma
-var SLOTS = [
-  { left: 28, top: 8, rotate: 9 },
-  { left: 90, top: 0, rotate: -11 },
-  { left: 139, top: 8, rotate: 7 },
-  { left: 200, top: 2, rotate: -8 },
-  { left: 248, top: 8, rotate: 10 }
-];
 var STRENGTH_NAMES = ['', 'Yếu', 'Trung bình', 'Mạnh'];
 
 var form = document.getElementById('register-form');
 var submitBtn = form.querySelector('button[type=submit]');
-var charsBox = document.getElementById('captcha-chars');
+var captchaImg = document.getElementById('captcha-img');
 var refreshBtn = document.getElementById('captcha-refresh');
 var captchaInput = document.getElementById('captcha-input');
 var captchaHint = document.getElementById('captcha-hint');
@@ -30,7 +18,7 @@ var confirmInput = document.getElementById('reg-confirm');
 var strength = document.getElementById('strength');
 var formError = document.getElementById('form-error');
 var toast = document.getElementById('toast');
-var currentCaptcha = '';
+var captchaId = '';
 
 if (Store.currentUser()) location.replace('dashboard.html');
 
@@ -41,22 +29,14 @@ if (!settings.captchaEnabled) {
 }
 
 // ---------- CAPTCHA ----------
-function generateCaptcha() {
-  currentCaptcha = '';
-  charsBox.innerHTML = '';
-  for (var i = 0; i < CAPTCHA_LENGTH; i++) {
-    var ch = CAPTCHA_CHARS[Math.floor(Math.random() * CAPTCHA_CHARS.length)];
-    currentCaptcha += ch;
-    var slot = SLOTS[i];
-    var jitter = Math.round(Math.random() * 6 - 3);
-    var span = document.createElement('span');
-    span.className = 'captcha__char';
-    span.textContent = ch;
-    span.style.left = slot.left + 'px';
-    span.style.top = slot.top + 'px';
-    span.style.color = i % 2 === 0 ? 'var(--primary)' : 'var(--text)';
-    span.style.transform = 'rotate(' + (slot.rotate + jitter) + 'deg)';
-    charsBox.appendChild(span);
+async function generateCaptcha() {
+  var data = await Store.getCaptcha();
+  if (data) {
+    captchaId = data.captchaId;
+    captchaImg.src = data.image;
+  } else {
+    captchaId = '';
+    captchaImg.removeAttribute('src');
   }
 }
 
@@ -131,30 +111,28 @@ form.addEventListener('submit', async function (e) {
     return;
   }
 
-  if (settings.captchaEnabled && captchaInput.value !== currentCaptcha) {
-    Store.addLog('captcha_failed', { username: document.getElementById('reg-username').value.trim() });
-    setCaptchaError(true);
-    generateCaptcha();
-    captchaInput.value = '';
-    captchaInput.focus();
-    return;
-  }
-
   submitBtn.disabled = true;
   var newUsername = document.getElementById('reg-username').value.trim();
   var res = await Store.createUser({
     fullname: document.getElementById('fullname').value,
     email: email.value,
     username: newUsername,
-    password: password.value
+    password: password.value,
+    captchaId: captchaId,
+    captchaInput: captchaInput.value
   });
 
   if (!res.ok) {
     submitBtn.disabled = false;
-    var fieldId = res.field === 'email' ? 'email' : 'reg-username';
-    showError(res.error, document.getElementById(fieldId));
     generateCaptcha();
     captchaInput.value = '';
+    if (res.field === 'captcha') {
+      setCaptchaError(true);
+      captchaInput.focus();
+      return;
+    }
+    var fields = { email: 'email', password: 'reg-password', fullname: 'fullname', username: 'reg-username' };
+    showError(res.error, fields[res.field] ? document.getElementById(fields[res.field]) : null);
     return;
   }
 
